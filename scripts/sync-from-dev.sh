@@ -22,6 +22,15 @@ mkdir -p "$DEST_REPO/dist" "$DEST_REPO/examples"
 
 cp "$DEV_REPO/LICENSE" "$DEST_REPO/LICENSE"
 cp "$DEV_REPO/action.yml" "$DEST_REPO/action.yml"
+python3 - "$DEST_REPO/action.yml" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text()
+text = text.replace("name: 'FlakeGuard'", "name: 'FlakeGuard JUnit Flake Detector'", 1)
+path.write_text(text)
+PY
 cp "$DEV_REPO/dist/index.js" "$DEST_REPO/dist/index.js"
 cp "$DEV_REPO/dist/sourcemap-register.js" "$DEST_REPO/dist/sourcemap-register.js"
 cp "$DEV_REPO/dist/licenses.txt" "$DEST_REPO/dist/licenses.txt"

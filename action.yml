@@ -1,4 +1,4 @@
-name: 'FlakeGuard'
+name: 'FlakeGuard JUnit Flake Detector'
 description: 'Detect suspect flaky tests from JUnit history in GitHub Actions'
 author: 'FlakeGuard'
 
